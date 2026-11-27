@@ -1,26 +1,28 @@
 ---
 name: skill-intent-analysis
-description: Reverse-engineer the underlying design intent and author motivations of a complex skill, prompt, or script. Use when the user asks to analyze a skill's intent , uncover the author's original ideas, distill what a skill aims to achieve or prevent , or strip away implementation details to understand why a skill was designed the way it was.
+description: Reverse-engineer the underlying design intent and author motivations of a complex skill, prompt, or script. Use when the user asks to analyze a skill's intent (意图识别), uncover the author's original ideas (初衷/出发点), distill what a skill aims to achieve or prevent (要达成什么、要防止什么), or strip away implementation details to understand why a skill was designed the way it was.
 ---
 
 # Skill Intent Analysis
 
-Strip away implementation mechanics to reverse-engineer the underlying design intent evidenced in a complex artifact.
+Strip away step-by-step procedures and implementation details to reveal the few core ideas driving a complex skill, prompt, or script.
 
 ## Core Principle
 
-Complex rules, branches, and scripts are only the *how*; behind them usually lies a finite set of design intents: the *why*. Read the full artifact without getting pulled into step-by-step procedures, trace derived details back to root design decisions, and leave an intent undetermined when the text lacks evidence.
+Complex rules, branches, and guardrails are only the *how*; behind them usually sit a small number of real motivations, the *why*. Read the whole artifact first, compress scattered or derived rules into root design decisions, and explain the author's thinking like an experienced peer rather than a compliance auditor.
 
-## Inference Dimensions
+## Output Structure
 
-Abstract the full text and output only the design intent:
+Organize the analysis into three clear parts. Merge overlapping rules so the reader gets the big picture at a glance, without flattening genuinely distinct trade-offs into vague labels like "improve reliability":
 
-- **Core Idea Inventory**: Merge redundant or derived rules into distinct design ideas. Stop merging when rules address different failure modes, protected targets, or design trade-offs.
-- **Target Outcomes (What to Achieve)**: For each idea, distill the problem it addresses and the intended outcome or improvement it seeks.
-- **Preventive Boundaries (What to Prevent)**: Identify which constraints, guardrails, or redundancies exist to block or reduce specific failure modes, mistakes, or loss of control.
+1. **What It Aims to Achieve**: Distill the core problems the artifact exists to solve and the outcomes it enables.
+2. **What It Aims to Prevent**: Group defensive rules, prohibitions, and edge-case handlers into concrete failure modes, misconceptions, or real-world pitfalls the author is guarding against.
+3. **Core Design Philosophy**: Close with a single, sharp sentence capturing the overarching principle behind the entire artifact.
 
-## Constraints
+Let the material determine the number of points. When a safeguard overlaps with a goal, include it in the prevention section only if it reveals a concrete pitfall the reader has not already seen.
 
-- Focus on *why* the design exists and omit procedural walkthroughs; cite minimal implementation cues only as evidence to distinguish intents.
-- Label every key claim as *stated*, *inferred*, or *undetermined*, attaching a minimal source cue for stated or inferred claims. Attribute historical author motives only when explicitly stated.
-- Always respond in the user's language with natural, concise phrasing.
+## Writing Guidelines
+
+- **Prioritize insight over walkthroughs**: Explain *why* a group of rules exists; cite concrete clauses or tool names only briefly when they anchor a point.
+- **Stay honest without clutter**: Distinguish naturally in prose between what the text explicitly states and what you infer from its guardrails (e.g., "from X, the author is likely guarding against Y"). Never attach robotic tags like `[stated]` or `[inferred]`. If a motive cannot be supported by the text, note it briefly instead of inventing backstory.
+- **Match the user's language**: Write in fluent, concrete, easy-to-scan prose rather than academic or audit jargon.
